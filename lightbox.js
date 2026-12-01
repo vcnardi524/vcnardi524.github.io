@@ -17,18 +17,23 @@
     img.src = b.dataset.full;
     img.alt = b.querySelector("img").alt;
     cap.textContent = img.alt;
+    // Warm up the neighbors so arrowing through feels instant.
+    for (const d of [-1, 1]) new Image().src = items[(i + d + items.length) % items.length].dataset.full;
   }
   function open(btn) {
     items = [...btn.closest(".grid").querySelectorAll("button")];
     i = items.indexOf(btn);
     opener = btn;
     show();
+    box.classList.toggle("single", items.length < 2);
     box.classList.add("open");
+    document.body.classList.add("lb-open");
     box.querySelector(".lb-close").focus();
   }
   function close() {
     box.classList.remove("open");
-    img.src = "";
+    document.body.classList.remove("lb-open");
+    img.removeAttribute("src");
     if (opener) opener.focus();
   }
   function step(d) { i = (i + d + items.length) % items.length; show(); }
@@ -47,6 +52,16 @@
     if (e.key === "Escape") close();
     if (e.key === "ArrowLeft") step(-1);
     if (e.key === "ArrowRight") step(1);
+  });
+
+  // Swipe left/right on phones.
+  let x0 = null;
+  box.addEventListener("touchstart", (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  box.addEventListener("touchend", (e) => {
+    if (x0 === null || items.length < 2) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+    x0 = null;
   });
 
   // Helper so pages can build grids from data.

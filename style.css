@@ -201,9 +201,13 @@ figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.4rem; }
   opacity: 0.7;
 }
 .lightbox button:hover { opacity: 1; }
-.lb-close { top: 0.5rem; right: 0.75rem; }
-.lb-prev { left: 0.5rem; top: 50%; transform: translateY(-50%); }
-.lb-next { right: 0.5rem; top: 50%; transform: translateY(-50%); }
+/* scoped under .lightbox so they beat the `all: unset` above */
+.lightbox .lb-close { top: 0.5rem; right: 0.75rem; }
+.lightbox .lb-prev { left: 0.5rem; top: 50%; transform: translateY(-50%); }
+.lightbox .lb-next { right: 0.5rem; top: 50%; transform: translateY(-50%); }
+.lightbox.single .lb-prev, .lightbox.single .lb-next { display: none; }
+.lightbox img { touch-action: pan-y pinch-zoom; }
+body.lb-open { overflow: hidden; }
 
 /* map */
 .map-wrap { position: relative; margin: 1.5rem 0 1rem; }

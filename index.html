@@ -85,6 +85,20 @@
   <h2>Projects</h2>
   <ul class="plain">
     <li>
+      <div class="row"><span><a href="https://github.com/ElijahAmir08/rust-ML-runtime">LLM serving runtime</a>
+        </span><span class="meta">Python, Rust, vLLM</span></div>
+      In progress. Profiling vLLM's scheduler overhead on NVIDIA V100s, and
+      swapping its KV-cache manager for a Rust implementation over FFI to
+      compare latency and throughput.
+    </li>
+    <li>
+      <div class="row"><span><a href="https://github.com/vcnardi524/AnalyzingRobotLearning/tree/victor">How RL reshapes an LLM agent</a>
+        </span><span class="meta">Python, PyTorch, GRPO</span></div>
+      In progress. Fine-tuning Qwen2.5-7B with GRPO to navigate MiniGrid rooms,
+      then probing its hidden states to see how RL changes its internal
+      representations.
+    </li>
+    <li>
       <div class="row"><span>Operating system kernel</span><span class="meta">C</span></div>
       A MIPS kernel with system calls, interrupts, process scheduling,
       fork/exec/wait, file descriptors, and pipes.
